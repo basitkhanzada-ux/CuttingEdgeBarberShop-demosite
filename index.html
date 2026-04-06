@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cutting Edge Barber Shop & Salon - Precision grooming, skin fades, hot towel shaves, and premium salon styling.">
+    <title>Cutting Edge | Barber Shop & Salon</title>
+    
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/p/AF1QipMIUCQaDDevteAUUlx1QLtBSDBPxHmgdW6LqWcx=s1360-w1360-h1020-rw">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandAccent: '#A16207', /* Deep Burnished Copper */
+                        brandAccentHover: '#854D0E',
+                        gold: '#EAB308', /* Warm Amber Gold */
+                        darkBg: '#0F172A', /* Very deep slate blue-black */
+                        darkPanel: '#1E293B', /* Slightly lighter deep slate */
+                        textMuted: '#9CA3AF'
+                    },
+                    fontFamily: {
+                        heading: ['"Oswald"', 'sans-serif'],
+                        body: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+        
+        html { scroll-behavior: smooth; background-color: #0F172A; color: #f5f5f5; }
+        
+        * {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+        
+        /* Blurred Background Section Pattern */
+        .blurred-bg {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        .blurred-bg:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            filter: blur(8px) contrast(80%) brightness(40%);
+            -webkit-filter: blur(8px) contrast(80%) brightness(40%);
+            transform: scale(1.1); /* Prevents blurred edges */
+            z-index: 1;
+        }
+        .content-over-blur {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Nav Link Hover Effect */
+        .nav-link { position: relative; }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #A16207;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after { width: 100%; }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .glass-card:hover {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(161, 98, 7, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Sliding Buttons Pattern */
+        .sliding-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+        }
+        .sliding-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background-color: #A16207;
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+        .sliding-btn:hover:before {
+            left: 0;
+        }
+        .sliding-btn i {
+            transition: transform 0.3s ease;
+        }
+        .sliding-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Image hover zooms */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom-container img { transition: transform 0.7s ease; }
+        .img-zoom-container:hover img { transform: scale(1.1); }
+
+        .price-accent { color: #EAB308; font-weight: 600; font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-brandAccent selection:text-white">
+
+    <nav class="bg-darkBg/90 border-b border-white/5 backdrop-blur-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <a href="#home" class="flex-shrink-0 flex items-center gap-x-3 group" id="brand-logo">
+                <img src="https://lh3.googleusercontent.com/p/AF1QipMIUCQaDDevteAUUlx1QLtBSDBPxHmgdW6LqWcx=s1360-w1360-h1020-rw" alt="Cutting Edge Barber Shop & Salon Logo" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform">
+                <span class="font-heading text-2xl md:text-3xl font-bold text-white tracking-widest uppercase">Cutting <span class="text-brandAccent">Edge</span></span>
+            </a>
+            
+            <div class="hidden lg:flex flex-1 justify-center items-center gap-x-10 text-sm font-semibold tracking-[0.15em] px-8 text-gray-300 uppercase">
+                <a href="#home" class="nav-link hover:text-white">Home</a>
+                <a href="#about" class="nav-link hover:text-white">The Shop</a>
+                <a href="#services" class="nav-link hover:text-white">Services</a>
+                <a href="#gallery" class="nav-link hover:text-white">Gallery</a>
+                <a href="#contact" class="nav-link hover:text-white">Contact</a>
+            </div>
+            
+            <div class="flex-shrink-0 flex items-center gap-x-4">
+                <a href="tel:+13256434826" class="sliding-btn hidden md:inline-flex px-6 py-2.5 bg-brandAccent text-white text-xs font-bold tracking-widest rounded-sm uppercase">
+                    Book Appt
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-2xl text-white">
+                    <i class="fa-solid fa-bars" id="hamburger-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-darkPanel border-t border-white/5 px-6 py-6">
+            <div class="flex flex-col gap-y-4 text-center text-sm font-semibold tracking-widest uppercase">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-3 text-gray-300 hover:text-white">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-3 text-gray-300 hover:text-white">The Shop</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="py-3 text-gray-300 hover:text-white">Services</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-3 text-gray-300 hover:text-white">Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-3 text-gray-300 hover:text-white">Contact</a>
+                <a href="tel:+13256434826" onclick="toggleMobileMenu()" 
+                   class="w-full py-4 bg-brandAccent text-white rounded-sm font-bold flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-phone"></i> Book Appointment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="min-h-[100dvh] flex flex-col pt-20 relative">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1950&q=80" 
+             alt="Modern Barber Shop Interior" 
+             class="absolute inset-0 h-full w-full object-cover -z-10 brightness-[0.35]">
+        
+        <div class="flex-grow flex items-center justify-center px-6 w-full z-10 pt-20 pb-12">
+            <div class="glass-card max-w-4xl mx-auto text-center p-12 md:p-16 rounded-2xl">
+                <span class="block text-brandAccent text-sm font-bold tracking-[0.3em] mb-4 uppercase">Barber Shop & Salon</span>
+                <h1 class="font-heading text-6xl md:text-8xl font-bold text-white leading-none tracking-tight mb-6 uppercase">
+                    Precision. <br>Style. <span class="text-brandAccent">Confidence.</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg text-gray-300 mb-10 font-light leading-relaxed">
+                    Experience the ultimate in grooming and styling. From razor-sharp skin fades and hot towel shaves to premium salon color and blowouts, we deliver flawless results in a modern, relaxed atmosphere.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-5">
+                    <a href="#services" class="sliding-btn px-10 py-5 bg-white text-darkBg font-bold tracking-widest text-sm rounded-sm uppercase">
+                        View Services
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="tel:+13256434826" class="sliding-btn px-10 py-5 bg-transparent border-2 border-white/50 hover:border-brandAccent text-white font-bold tracking-widest text-sm rounded-sm transition-colors uppercase">
+                        Call Now
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-darkBg relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="img-zoom-container rounded-sm shadow-2xl border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80" 
+                         alt="Barber cutting hair" 
+                         class="w-full object-cover aspect-[4/5] grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+                <div class="absolute -bottom-8 -right-8 glass-card p-6 rounded-xl max-w-[260px]">
+                    <p class="text-brandAccent font-heading text-4xl font-bold">15+</p>
+                    <p class="text-white mt-1 text-sm font-semibold tracking-wider uppercase">Years of Master Styling</p>
+                </div>
+            </div>
+            <div>
+                <span class="uppercase text-brandAccent tracking-[0.2em] text-xs font-bold flex items-center gap-x-4 mb-4">
+                    <span class="h-px w-8 bg-brandAccent"></span> Master Barbers & Stylists
+                </span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-2 leading-tight uppercase">Sharp Looks. <br><span class="text-gray-400">Good Vibes.</span></h2>
+                <div class="mt-8 text-textMuted leading-relaxed space-y-6 font-light text-lg">
+                    <p>At Cutting Edge, we blend the classic barbershop tradition with modern salon techniques. We don't just cut hair; we sculpt, design, and tailor every look to fit your personal style and face shape.</p>
+                    <p>Sit back, grab a complimentary beverage, and let our highly trained professionals take care of the rest. Whether you need a quick clean-up or a complete transformation, you'll leave our chair feeling like a brand new person.</p>
+                </div>
+                <a href="#services" class="sliding-btn mt-10 px-8 py-4 bg-transparent border border-white/30 text-white font-bold tracking-widest text-sm rounded-sm uppercase">
+                    OUR SERVICES
+                    <i class="fa-solid fa-scissors"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="blurred-bg py-24 relative before:content-[''] before:absolute before:inset-0 before:bg-darkBg/80 border-y border-white/5" style="background-image: url('https://images.unsplash.com/photo-1521590832167-7bfcfaa6362f?auto=format&fit=crop&w=1950&q=80');">
+        <div class="content-over-blur max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="uppercase text-brandAccent text-xs font-bold tracking-widest">Our Expertise</span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-4 uppercase">Services & Pricing</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                
+                <div class="glass-card rounded-2xl p-10 relative">
+                    <div class="flex justify-between items-center mb-10 border-b border-white/10 pb-4">
+                        <h3 class="font-heading text-3xl font-semibold text-white uppercase tracking-wide">Barber Lounge</h3>
+                        <i class="fa-solid fa-scissors text-brandAccent text-2xl"></i>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Classic Men's Cut</span>
+                                <span class="text-2xl price-accent">$35</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Precision cut, neck shave, and premium styling product.</span>
+                        </div>
+                        
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Skin Fade & Line Up</span>
+                                <span class="text-2xl price-accent">$45</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Zero fade, sharp razor line up, and hot towel finish.</span>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Hot Towel Straight Razor Shave</span>
+                                <span class="text-2xl price-accent">$40</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Traditional hot lather, essential oils, and soothing aftershave.</span>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Beard Sculpting & Trim</span>
+                                <span class="text-2xl price-accent">$25</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Shaped to perfection, line up, and hydrating beard oil.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-10 relative">
+                    <div class="flex justify-between items-center mb-10 border-b border-white/10 pb-4">
+                        <h3 class="font-heading text-3xl font-semibold text-white uppercase tracking-wide">Salon Studio</h3>
+                        <i class="fa-solid fa-spray-can-sparkles text-brandAccent text-2xl"></i>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Women's Cut & Style</span>
+                                <span class="text-2xl price-accent">$65+</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Consultation, wash, customized cut, and professional blowout.</span>
+                        </div>
+                        
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Color Retouch / All-Over</span>
+                                <span class="text-2xl price-accent">$85+</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Root coverage or seamless full-color transformation.</span>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Highlights & Balayage</span>
+                                <span class="text-2xl price-accent">$140+</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Custom dimension, toning gloss, and bond-building treatment.</span>
+                        </div>
+
+                        <div class="group cursor-pointer">
+                            <div class="flex justify-between items-end mb-1">
+                                <span class="text-lg font-semibold text-white group-hover:text-brandAccent transition-colors">Keratin Smoothing Treatment</span>
+                                <span class="text-2xl price-accent">$200+</span>
+                            </div>
+                            <span class="text-sm text-textMuted font-light">Frizz reduction and deep shine that lasts for months.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                 <a href="tel:+13256434826" class="sliding-btn px-10 py-5 bg-white text-darkBg font-bold tracking-widest text-sm rounded-sm uppercase">
+                    Call To Book Appointment
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-darkBg border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
+            <div class="text-center mb-16">
+                <span class="uppercase text-brandAccent tracking-widest text-xs font-bold mb-4 block">The Portfolio</span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-4 uppercase">Our Work</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+                <div class="img-zoom-container rounded-sm shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Sharp Skin Fade" class="w-full h-80 object-cover grayscale hover:grayscale-0">
+                </div>
+                <div class="img-zoom-container rounded-sm shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80" alt="Women's Salon Blowout" class="w-full h-80 object-cover grayscale hover:grayscale-0">
+                </div>
+                <div class="img-zoom-container rounded-sm shadow-2xl lg:mt-8">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Beard Trim and Sculpt" class="w-full h-80 object-cover grayscale hover:grayscale-0">
+                </div>
+                <div class="img-zoom-container rounded-sm shadow-2xl lg:mt-8">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bfcfaa6362f?auto=format&fit=crop&w=600&q=80" alt="Salon Hair Coloring" class="w-full h-80 object-cover grayscale hover:grayscale-0">
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4 mt-12 glass-card px-8 py-4 rounded-full text-gray-300">
+                <span class="uppercase text-sm font-bold tracking-wider">Follow Our Cuts:</span>
+                <a href="https://instagram.com/cuttingedgebss" target="_blank" class="hover:text-brandAccent transition-colors"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                <a href="https://www.facebook.com/CuttingEdgeEarlyTx/" target="_blank" class="hover:text-brandAccent transition-colors"><i class="fa-brands fa-facebook-f text-2xl"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-24 bg-darkPanel border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 relative flex flex-col items-center">
+            <div class="text-center mb-16">
+                <span class="uppercase text-brandAccent text-xs font-bold tracking-widest">Client Feedback</span>
+                <h2 class="font-heading text-5xl md:text-6xl text-white mt-4 uppercase">What They Say</h2>
+            </div>
+
+            <div id="reviews-slider" class="overflow-hidden w-full max-w-6xl relative">
+                <div class="flex gap-6 transition-transform duration-700 ease-in-out" id="reviews-track" style="transform: translateX(0px);">
+                    
+                    <div class="review-card min-w-[320px] max-w-[320px] glass-card p-8 rounded-xl flex flex-col">
+                        <div class="flex gap-x-1 text-gold mb-5 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-white text-base leading-relaxed font-light flex-grow">"Best fade I've ever had. The attention to detail is insane, and the hot towel shave is incredibly relaxing. Highly recommend the team here."</p>
+                        <p class="text-xs text-brandAccent mt-8 font-bold uppercase tracking-wider">— Marcus T. • Google</p>
+                    </div>
+                    
+                    <div class="review-card min-w-[320px] max-w-[320px] glass-card p-8 rounded-xl flex flex-col">
+                        <div class="flex gap-x-1 text-gold mb-5 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-white text-base leading-relaxed font-light flex-grow">"Absolutely love my balayage! The salon side is clean, professional, and they really listen to what you want. My hair feels healthier than ever."</p>
+                        <p class="text-xs text-brandAccent mt-8 font-bold uppercase tracking-wider">— Sarah L. • Yelp</p>
+                    </div>
+
+                    <div class="review-card min-w-[320px] max-w-[320px] glass-card p-8 rounded-xl flex flex-col">
+                        <div class="flex gap-x-1 text-gold mb-5 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-white text-base leading-relaxed font-light flex-grow">"Great atmosphere, good music, and elite barbers. I always walk out of here feeling sharp and confident. Best shop in the city hands down."</p>
+                        <p class="text-xs text-brandAccent mt-8 font-bold uppercase tracking-wider">— James R. • Google</p>
+                    </div>
+
+                    <div class="review-card min-w-[320px] max-w-[320px] glass-card p-8 rounded-xl flex flex-col">
+                        <div class="flex gap-x-1 text-gold mb-5 text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-white text-base leading-relaxed font-light flex-grow">"Got a fresh cut and beard trim for my wedding. The barber lined me up perfectly. They earned a customer for life."</p>
+                        <p class="text-xs text-brandAccent mt-8 font-bold uppercase tracking-wider">— David W. • Facebook</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-4 mt-12 w-full max-w-sm">
+                <button onclick="prevReview()" class="w-12 h-12 flex items-center justify-center border border-white/30 rounded-full hover:bg-brandAccent hover:border-brandAccent transition-colors">
+                    ←
+                </button>
+                <button onclick="nextReview()" class="w-12 h-12 flex items-center justify-center border border-white/30 rounded-full hover:bg-brandAccent hover:border-brandAccent transition-colors">
+                    →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & MAP -->
+    <section id="contact" class="blurred-bg py-24 relative before:content-[''] before:absolute before:inset-0 before:bg-darkBg/80 border-t border-white/5" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1950&q=80');">
+        <div class="content-over-blur max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div class="glass-card p-10 rounded-2xl">
+                <h2 class="font-heading text-5xl font-bold text-white uppercase mb-12">Visit The Shop</h2>
+                <div class="space-y-10">
+                    <div class="flex gap-6 group">
+                        <div class="w-14 h-14 rounded-full bg-darkBg flex items-center justify-center border border-white/10 group-hover:border-brandAccent transition-colors">
+                            <i class="fa-solid fa-location-dot text-2xl text-brandAccent"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-semibold text-white">515 Early Blvd Unit B</p>
+                            <p class="text-textMuted mt-1 font-light">Brownwood, TX 76802</p>
+                            <a href="https://maps.google.com/?q=515+Early+Blvd+Unit+B,+Brownwood,+TX+76802" target="_blank" class="text-white hover:text-brandAccent inline-block mt-4 text-sm font-bold tracking-wider uppercase transition-colors">GET DIRECTIONS →</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 group">
+                        <div class="w-14 h-14 rounded-full bg-darkBg flex items-center justify-center border border-white/10 group-hover:border-brandAccent transition-colors">
+                            <i class="fa-solid fa-phone text-2xl text-brandAccent"></i>
+                        </div>
+                        <div>
+                            <a href="tel:+13256434826" class="text-3xl font-heading font-bold text-white hover:text-brandAccent transition-colors">(325) 643-4826</a>
+                            <p class="text-textMuted mt-2 font-light">Call to book or ask about walk-in availability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-darkBg/80 p-8 rounded-xl border border-white/5 shadow-inner">
+                    <h4 class="font-heading text-xl tracking-wider text-brandAccent font-bold mb-6 uppercase">Shop Hours</h4>
+                    <div class="space-y-4 text-sm font-light text-gray-300">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Tuesday</span><span class="font-bold text-white">8:30 AM – 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Wednesday</span><span class="font-bold text-white">8:30 AM – 5:30 PM</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Thurs - Fri</span><span class="font-bold text-white">8:30 AM – 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between pb-2">
+                            <span>Saturday</span><span class="font-bold text-white">9:00 AM – 12:00 PM</span>
+                        </div>
+                        <div class="border-t border-white/10 pt-4 mt-2">
+                            <p class="text-brandAccent font-bold text-center text-sm uppercase tracking-widest">Closed For Lunch: 1:00 PM – 2:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-white/10 h-[600px] grayscale hover:grayscale-0 transition-all duration-500 shadow-2xl opacity-90 hover:opacity-100">
+                <iframe src="https://maps.google.com/maps?q=515%20Early%20Blvd%20Unit%20B,%20Brownwood,%20TX%2076802&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-darkBg py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center md:text-left grid grid-cols-1 md:grid-cols-4 gap-y-12 gap-x-8">
+            <div class="md:col-span-2">
+                <a href="#home" class="flex items-center justify-center md:justify-start gap-x-3 mb-4">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMIUCQaDDevteAUUlx1QLtBSDBPxHmgdW6LqWcx=s1360-w1360-h1020-rw" alt="Cutting Edge Barber Shop & Salon Logo" class="h-10 w-auto object-contain transition-transform group-hover:scale-105">
+                    <span class="font-heading text-3xl font-bold tracking-widest uppercase text-white">Cutting <span class="text-brandAccent">Edge</span></span>
+                </a>
+                <p class="text-textMuted text-sm font-light mt-4 max-w-md mx-auto md:mx-0 leading-relaxed">Premium grooming, modern styling, and the sharpest fades in Texas. Book your appointment today and elevate your look.</p>
+            </div>
+            <div>
+                <h4 class="font-heading text-lg tracking-widest text-brandAccent font-bold mb-6 uppercase">Contact</h4>
+                <div class="text-sm font-light text-textMuted space-y-3">
+                    <p>(325) 643-4826</p>
+                    <p>CuttingEdgeBSS@gmail.com</p>
+                    <p>515 Early Blvd Unit B, Brownwood, TX 76802</p>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-heading text-lg tracking-widest text-brandAccent font-bold mb-6 uppercase">Socials</h4>
+                <div class="flex justify-center md:justify-start items-center gap-x-5 text-gray-400">
+                    <a href="https://instagram.com/cuttingedgebss" target="_blank" class="hover:text-brandAccent transition-colors"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                    <a href="https://www.facebook.com/CuttingEdgeEarlyTx/" target="_blank" class="hover:text-brandAccent transition-colors"><i class="fa-brands fa-facebook-f text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="md:col-span-4 border-t border-white/5 pt-12 mt-4 text-xs font-light text-gray-500 tracking-wider leading-relaxed text-center md:text-left">
+                © 2026 Cutting Edge Barber Shop & Salon. All Rights Reserved. 
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentReview = 0;
+        const reviewTrack = document.getElementById('reviews-track');
+        const totalReviews = 4;
+
+        function updateReviewSlider() {
+            const cardWidth = 320 + 24; 
+            reviewTrack.style.transform = `translateX(-${currentReview * cardWidth}px)`;
+        }
+
+        function nextReview() {
+            currentReview = (currentReview + 1) % totalReviews;
+            updateReviewSlider();
+        }
+
+        function prevReview() {
+            currentReview = (currentReview - 1 + totalReviews) % totalReviews;
+            updateReviewSlider();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        setInterval(() => {
+            nextReview();
+        }, 5000); 
+    </script>
+</body>
+</html>
